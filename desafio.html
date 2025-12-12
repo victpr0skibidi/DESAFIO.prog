@@ -1,0 +1,111 @@
+<meta charset="UTF-8">
+<script>
+    /*
+    Problema 1: Sistema de Gerenciamento de BibliotecaContexto: Você está desenvolvendo um sistema de gerenciamento para uma pequena biblioteca. O sistema deve permitir adicionar livros, remover livros, buscar por categoria, e gerar relatórios.
+    
+    ### Requisitos:
+    1. Função para validar entrada do usuário: Crie uma função que valide se o usuário inseriu dados válidos (usando while).
+
+    2. Função para adicionar livro: Recebe o array de livros, nome do livro e categoria. Adiciona o livro ao array.
+
+    3. Função para remover livro: Recebe o array e o nome do livro. Remove o livro se encontrado.
+
+    4. Função para listar livros cadastrados.
+
+    5. Menu interativo: Use while para manter o programa rodando até o usuário sair. Use if...else 
+    aninhado para cada opção do menu.
+    
+    Dados Iniciais:
+    ```javascript
+    let livros = ["1984", "Dom Casmurro", "O Cortiço", "Grande Sertão Veredas"];
+    let categorias = ["Ficção Científica", "Romance", "Realismo", "Modernismo"];
+    ```
+    
+    > **DESAFIO:** O sistema deve permitir o usuário adicionar e remover livros, listar por categoria, e sempre validar as entradas. Implemente tudo isso com funções, loops e decisões aninhadas.
+    */
+
+   
+    let livros = ["1984", "Dom Casmurro", "O Cortiço", "Grande Sertão Veredas"];
+
+    let categorias = ["Ficção Científica", "Romance", "Realismo", "Modernismo"];
+
+    let entradaUsuario= "";
+    let listaLivro= [];
+
+   
+
+    function entradaReal(numero){
+        while(numero < 1 || numero > 4 ){
+            numero= Number(prompt(`insira o numero  correspondente a area que deseja acessar
+        1- Adicionar livro a lista
+        2- Remover livro da lista
+        3- Mostrar lista de livros cadastrados
+        4- Sair do programa
+        `));
+        }
+        return numero;
+    }
+
+    function addLivro(livroAdicionado, categoria){
+        
+        if (listaLivro.includes(livroAdicionado)) {
+        alert("este livro já está adicionado, por favor insira outro.");
+        return;
+    }
+        listaLivro.push(livroAdicionado);
+        categorias.push(categoria);
+        alert(`livro adicinado com sucesso!`);    
+    }
+
+    function removeLivro(livroRemovido){
+
+
+        if(!listaLivro.includes(livroRemovido)){
+            alert(`este livro nao exite nesta lista`)
+            return;
+        } 
+
+        let removido= listaLivro.indexOf(livroRemovido);
+
+        listaLivro.splice(removido, 1);
+        categorias.splice(removido, 1);
+        alert(`livro removido com sucesso!`);
+    }
+
+    function verLista(){
+        if(listaLivro.length===0){
+            alert(`nenhum luvro cadastrado`)
+            return;
+        }
+        let ver= `aqui estao os livros cadastrados: `
+        for(let i= 0; i<listaLivro.length; i++){
+            ver+= `${i+ 1} - ${listaLivro[i]} Categoria: ${categorias[i]}`;
+           
+
+        }
+         alert(ver);
+        }
+
+        do{
+            entradaUsuario=(entradaReal(0));
+
+            if(entradaUsuario===1){
+                const livro= prompt(`informe o livro que vc quer adicionar`);
+                const categoria= prompt(`informe a categoria do livro`);
+                addLivro(livro,categoria);
+
+            } else if( entradaUsuario === 2){
+                const remov= prompt(`informe o livro que deseja remover`);
+                removeLivro(remov);
+            } else if( entradaUsuario === 3){
+                verLista();
+            } 
+        }while( entradaUsuario!==4);
+        alert(`programa encerrado`)
+
+
+    
+
+
+   
+</script>

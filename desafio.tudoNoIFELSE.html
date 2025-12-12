@@ -1,0 +1,57 @@
+<meta charset="UTF-8">
+<script>
+
+    let livros = ["1984", "Dom Casmurro", "O Cortiço", "Grande Sertão Veredas"];
+
+    let categorias = ["Ficção Científica", "Romance", "Realismo", "Modernismo"];
+
+    let entradaUsuario= "";
+    let listaLivro= [];
+
+    do{
+        entradaUsuario= 
+        Number(prompt(`insira o numero  correspondente a area que deseja acessar
+        1- Adicionar livro a lista
+        2- Remover livro da lista
+        3- Mostrar lista de livros cadastrados
+        `));
+
+        if(entradaUsuario===1){
+            const livroAdd= prompt(`insira o livro que deseja adicionar a lista`);
+
+            if(listaLivro.includes(livroAdd)){
+                alert(`este livro já pertencia  a lista`);
+
+            } else {
+            listaLivro.push(livroAdd);
+            alert(`livro adicionado a lista com sucesso!!`)
+            }
+            
+            
+            
+
+        } else if( entradaUsuario=== 2){
+
+            const livroRemove= prompt(`informe o nome do livro que deseja retirar da lista`)
+            
+            if(listaLivro.includes(livroRemove)){
+
+                let remover= listaLivro.indexOf(livroRemove);
+                listaLivro.splice(remover, 1);
+                alert(`o livro foi removido com sucesso!`)
+
+            } else{
+                alert(`este livro nao esta na lista para ser removida`);
+            }
+
+        } else if( entradaUsuario=== 3) {
+            if (listaLivro.length >= 1) {
+            alert(`os livros cadastrados na lista são: ${listaLivro}`);
+        } else {
+            alert(`nenhum livro cadastrado`);
+        }
+    }
+            
+    } while(entradaUsuario!== 4);
+    alert(`sistema encerrado, obrigado por participar!`);
+</script>
